@@ -1,0 +1,44 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+
+  &:disabled { opacity: 0.7; cursor: not-allowed; }
+
+  &--primary {
+    background: var(--accent-gradient);
+    color: white;
+    &:hover:not(:disabled) { opacity: 0.9; }
+  }
+
+  &--outline {
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--text-muted);
+    &:hover { color: var(--white); }
+  }
+
+  &--sm { padding: 0.4rem 0.8rem; font-size: 0.875rem; }
+  &--md { padding: 0.6rem 1.2rem; font-size: 1rem; }
+}
+
+.btn-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

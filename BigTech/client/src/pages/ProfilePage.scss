@@ -1,0 +1,180 @@
+.profile-page {
+  padding: 40px 20px;
+  background-color: #111;
+  min-height: 85vh;
+  color: #fff;
+
+  .profile-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 300px 1fr; /* Зліва профіль, справа замовлення */
+    gap: 40px;
+
+    @media (max-width: 800px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* --- ПРОФІЛЬ (Зліва) --- */
+  .profile-info {
+    background: #1e1e1e;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    border: 1px solid #333;
+    height: fit-content;
+
+    .avatar-placeholder {
+      width: 100px;
+      height: 100px;
+      background: #3742fa;
+      color: white;
+      font-size: 3rem;
+      font-weight: bold;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      box-shadow: 0 0 20px rgba(55, 66, 250, 0.4);
+    }
+
+    h2 { margin-bottom: 5px; font-size: 1.5rem; }
+    .email { color: #aaa; margin-bottom: 20px; }
+
+    .role-badge {
+      display: inline-block;
+      background: #2c2c2c;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 30px;
+      border: 1px solid #444;
+    }
+
+    .logout-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid #ff4757;
+      color: #ff4757;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s;
+
+      &:hover {
+        background: #ff4757;
+        color: white;
+      }
+    }
+  }
+
+  /* --- ІСТОРІЯ (Справа) --- */
+  .orders-history {
+    h3 {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 10px;
+    }
+
+    .no-orders {
+      color: #777;
+      font-size: 1.2rem;
+      padding: 20px;
+      background: #1e1e1e;
+      border-radius: 12px;
+    }
+
+    .orders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Картка одного замовлення */
+    .order-card {
+      background: #1e1e1e;
+      border-radius: 16px;
+      border: 1px solid #333;
+      padding: 20px;
+      transition: border-color 0.2s;
+
+      &:hover { border-color: #555; }
+
+      .order-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 15px;
+        font-size: 0.9rem;
+        color: #aaa;
+        
+        .order-id { color: #fff; font-weight: bold; }
+      }
+
+      .order-body {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        
+        /* Мініатюри товарів */
+        .order-items-preview {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+
+          .mini-item {
+            position: relative;
+            width: 50px;
+            height: 50px;
+            background: #fff;
+            border-radius: 8px;
+            padding: 3px;
+            
+            img { width: 100%; height: 100%; object-fit: contain; }
+            
+            .qty {
+              position: absolute;
+              bottom: -5px;
+              right: -5px;
+              background: #333;
+              color: white;
+              font-size: 10px;
+              padding: 2px 5px;
+              border-radius: 4px;
+            }
+          }
+        }
+
+        .order-total {
+          text-align: right;
+          .label { display: block; font-size: 0.9rem; color: #aaa; }
+          .amount { font-size: 1.4rem; font-weight: bold; color: #10b981; }
+        }
+      }
+
+      .order-footer {
+        display: flex;
+        gap: 15px;
+        border-top: 1px solid #333;
+        padding-top: 15px;
+
+        .status {
+          font-size: 0.85rem;
+          padding: 4px 12px;
+          border-radius: 6px;
+          font-weight: 600;
+          
+          &.paid { background: #10b981; color: #fff; }
+          &.pending { background: #e1b12c; color: #000; }
+          
+          &.delivered { background: #3742fa; color: #fff; }
+          &.processing { background: #2f3542; color: #aaa; }
+        }
+      }
+    }
+  }
+}

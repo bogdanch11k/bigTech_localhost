@@ -1,0 +1,126 @@
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.register-page {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #141e30);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  padding: 40px 20px;
+
+  .register-card {
+    width: 100%;
+    max-width: 420px; // Трохи ширше за логін, бо полів більше
+    background: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 28px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    .register-icon {
+      background: #3742fa;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(55, 66, 250, 0.3);
+    }
+
+    .register-header {
+      width: 100%;
+      margin-bottom: 30px;
+      h1 {
+        color: #fff;
+        font-size: 1.7rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+      }
+      p {
+        color: #64748b;
+        font-size: 0.9rem;
+      }
+    }
+
+    .auth-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+
+      .form-group {
+        width: 100%;
+        text-align: left;
+        
+        label {
+          color: #94a3b8;
+          font-size: 0.8rem;
+          font-weight: 600;
+          margin-left: 4px;
+          margin-bottom: 6px;
+          display: block;
+        }
+
+        input {
+          width: 100%;
+          box-sizing: border-box;
+          padding: 12px 16px;
+          background: #0f172a;
+          border: 1px solid #1e293b;
+          border-radius: 12px;
+          color: #fff;
+          font-size: 0.95rem;
+          transition: all 0.2s;
+
+          &:focus {
+            outline: none;
+            border-color: #3742fa;
+            background: #1e293b;
+          }
+        }
+      }
+
+      .register-submit-btn {
+        width: 100%;
+        background: #3742fa !important;
+        color: white !important;
+        padding: 14px !important;
+        border-radius: 12px !important;
+        font-weight: 700 !important;
+        margin-top: 10px;
+        
+        &:hover {
+          background: #535cff !important;
+          transform: translateY(-2px);
+          box-shadow: 0 10px 20px rgba(55, 66, 250, 0.3);
+        }
+      }
+    }
+
+    .login-link {
+      margin-top: 25px;
+      color: #64748b;
+      font-size: 0.85rem;
+      a {
+        color: #f59e0b;
+        text-decoration: none;
+        font-weight: 700;
+        margin-left: 5px;
+        &:hover { text-decoration: underline; }
+      }
+    }
+  }
+}

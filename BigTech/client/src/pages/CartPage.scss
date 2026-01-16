@@ -1,0 +1,308 @@
+.cart-page {
+  padding: 40px 20px;
+  background-color: #111;
+  min-height: 85vh;
+  color: #fff;
+  width: 100%;
+
+  .page-title {
+    max-width: 1200px;
+    margin: 0 auto 30px auto;
+    font-size: 2rem;
+    font-weight: 800;
+    border-bottom: 1px solid #333;
+    padding-bottom: 15px;
+  }
+
+  &.empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    .empty-state {
+      text-align: center;
+      background: #1e1e1e;
+      padding: 60px;
+      border-radius: 20px;
+      border: 1px solid #333;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+
+      h2 { font-size: 2rem; margin-bottom: 15px; }
+      p { color: #aaa; margin-bottom: 30px; font-size: 1.1rem; }
+      
+      .btn-back {
+        display: inline-block;
+        background: #3742fa;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.2s ease;
+        
+        &:hover {
+          background: #2f3542;
+          transform: translateY(-2px);
+          box-shadow: 0 5px 15px rgba(55, 66, 250, 0.4);
+        }
+      }
+    }
+  }
+
+  /* --- Основний контент (Сітка) --- */
+  .cart-content {
+    display: grid;
+    grid-template-columns: 1fr 340px; /* Зліва список, справа сума */
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  /* --- Список товарів --- */
+  .cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid #333;
+      gap: 20px;
+      transition: border-color 0.2s;
+
+      &:hover {
+        border-color: #444;
+      }
+
+      .item-img {
+        width: 90px;
+        height: 90px;
+        background: #fff;
+        border-radius: 12px;
+        padding: 5px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        img {
+          max-width: 100%;
+          max-height: 100%;
+          object-fit: contain;
+        }
+      }
+
+      .item-info {
+        flex-grow: 1;
+        
+        h3 {
+          font-size: 1.2rem;
+          margin-bottom: 8px;
+          color: #fff;
+          font-weight: 600;
+        }
+        
+        .category {
+          color: #777;
+          font-size: 0.9rem;
+          background: #2c2c2c;
+          display: inline-block;
+          padding: 2px 8px;
+          border-radius: 4px;
+        }
+
+        /* Стиль для попередження про малий залишок */
+        .stock-warning {
+          display: block;
+          font-size: 0.85rem;
+          color: #e67e22; /* Помаранчевий */
+          margin-top: 8px;
+          font-weight: 600;
+        }
+      }
+
+      /* НОВІ СТИЛІ ДЛЯ КНОПОК + / - */
+      .item-qty-controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #2c2c2c; /* Трохи світліший фон блоку */
+        padding: 5px 10px;
+        border-radius: 8px;
+        border: 1px solid #444;
+
+        span {
+          font-weight: bold;
+          min-width: 20px;
+          text-align: center;
+          color: #fff;
+          font-size: 1.1rem;
+        }
+
+        button {
+          width: 28px;
+          height: 28px;
+          background: #3742fa;
+          color: white;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          font-weight: bold;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: background 0.2s;
+          font-size: 1.2rem;
+          line-height: 1;
+
+          &:hover { background: #535cff; }
+
+          /* Якщо кнопка вимкнена (досягли ліміту) */
+          &:disabled, &.disabled {
+            background: #444;
+            color: #888;
+            cursor: not-allowed;
+          }
+        }
+      }
+
+      .item-price {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #fff;
+        white-space: nowrap;
+        min-width: 100px;
+        text-align: right;
+      }
+
+      .btn-remove {
+        background: transparent;
+        border: none;
+        color: #ff4757;
+        font-size: 1.5rem;
+        cursor: pointer;
+        padding: 5px 10px;
+        border-radius: 8px;
+        transition: all 0.2s;
+        
+        &:hover {
+          background: rgba(255, 71, 87, 0.1);
+          transform: scale(1.1);
+        }
+      }
+    }
+  }
+
+  /* --- Блок з сумою (Сайдбар) --- */
+  .cart-summary {
+    background: #1e1e1e;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #333;
+    position: sticky;
+    top: 100px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+
+    h3 {
+      margin-bottom: 25px;
+      font-size: 1.5rem;
+      border-bottom: 1px solid #333;
+      padding-bottom: 15px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      color: #ccc;
+      font-size: 1rem;
+
+      &.total {
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 2px solid #333;
+        
+        span {
+          font-size: 1.6rem;
+          font-weight: 800;
+          color: #fff;
+        }
+        
+        span:first-child {
+          font-size: 1.2rem;
+          font-weight: normal;
+          color: #ccc;
+          align-self: center;
+        }
+      }
+    }
+
+    .btn-checkout {
+      width: 100%;
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 25px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+
+      &:hover {
+        background: #059669;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+/* --- Адаптив для мобільних --- */
+@media (max-width: 900px) {
+  .cart-page {
+    .cart-content {
+      grid-template-columns: 1fr;
+    }
+
+    .cart-summary {
+      position: static;
+      margin-top: 20px;
+    }
+
+    .cart-item {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      
+      .item-img { width: 70px; height: 70px; }
+      
+      /* На мобільному переносимо керування і ціну на новий рядок */
+      .item-qty-controls {
+        order: 3;
+        margin-top: 10px;
+      }
+      .item-price { 
+        order: 4;
+        margin-top: 10px;
+      }
+      .btn-remove { 
+        order: 2;
+        margin-left: 0;
+      }
+    }
+  }
+}

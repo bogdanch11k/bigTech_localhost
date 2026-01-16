@@ -1,0 +1,119 @@
+.header {
+  background-color: #111; /* Темний фон */
+  border-bottom: 1px solid #333;
+  padding: 15px 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  color: #fff;
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 1px;
+    
+    &:hover { color: #3742fa; }
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 25px;
+
+    a {
+      text-decoration: none;
+      color: #aaa;
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+
+      &:hover { color: #fff; }
+    }
+
+    /* Стиль для посилання на адмінку */
+    .admin-link {
+      color: #ff4757; /* Червоний, щоб виділявся */
+      &:hover { color: #ff6b81; }
+    }
+  }
+
+  .user-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    .cart-btn {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      position: relative;
+      margin-right: 10px;
+
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -12px;
+        background: #3742fa;
+        color: white;
+        font-size: 10px;
+        padding: 2px 5px;
+        border-radius: 10px;
+      }
+    }
+
+    .auth-block {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+
+      .user-name {
+        font-size: 14px;
+        color: #ddd;
+      }
+
+      .logout-btn {
+        background: transparent;
+        border: 1px solid #555;
+        color: #fff;
+        padding: 5px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        &:hover {
+          background: #333;
+          border-color: #777;
+        }
+      }
+    }
+
+    .login-btn {
+      background: #3742fa;
+      color: white;
+      text-decoration: none;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      
+      &:hover { background: #2f3542; }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .header .container {
+    flex-direction: column;
+    gap: 15px;
+  }
+}

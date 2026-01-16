@@ -1,0 +1,147 @@
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.login-page {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #141e30);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  padding: 20px;
+
+  .login-card {
+    width: 100%;
+    max-width: 400px;
+    background: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 50px 40px;
+    border-radius: 28px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+
+    .login-icon {
+      background: #3742fa;
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(55, 66, 250, 0.3);
+    }
+
+    .login-header {
+      width: 100%;
+      margin-bottom: 35px;
+      h1 {
+        color: #fff;
+        font-size: 1.8rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+      p {
+        color: #64748b;
+        font-size: 0.9rem;
+      }
+    }
+
+    .auth-form {
+      width: 100%; // Форма займає всю доступну ширину картки
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+
+      .form-group {
+        width: 100%;
+        text-align: left;
+        
+        label {
+          color: #94a3b8;
+          font-size: 0.85rem;
+          font-weight: 600;
+          margin-left: 4px;
+          margin-bottom: 8px;
+          display: block;
+        }
+
+        input {
+          /* ОСНОВНИЙ ФІКС ЦЕНТРУВАННЯ ТА РОЗМІРУ */
+          width: 100%;
+          box-sizing: border-box; // Враховує padding у ширину 100%
+          padding: 14px 18px;
+          background: #0f172a;
+          border: 1px solid #1e293b;
+          border-radius: 12px;
+          color: #fff;
+          font-size: 1rem;
+          transition: all 0.2s ease-in-out;
+
+          &:focus {
+            outline: none;
+            border-color: #3742fa;
+            background: #1e293b;
+            box-shadow: 0 0 0 4px rgba(55, 66, 250, 0.1);
+          }
+          
+          &::placeholder {
+            color: #475569;
+          }
+        }
+      }
+
+      .login-submit-btn {
+        width: 100%;
+        margin-top: 10px;
+        background: #3742fa !important;
+        color: #ffffff !important;
+        padding: 16px !important;
+        border-radius: 14px !important;
+        font-weight: 700 !important;
+        font-size: 1rem !important;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        
+        &:hover {
+          background: #535cff !important;
+          transform: translateY(-2px);
+          box-shadow: 0 12px 24px rgba(55, 66, 250, 0.4);
+        }
+
+        &:active {
+          transform: scale(0.98);
+        }
+      }
+    }
+
+    .register-link {
+      margin-top: 30px;
+      color: #64748b;
+      font-size: 0.9rem;
+      
+      a {
+        color: #f59e0b;
+        text-decoration: none;
+        font-weight: 700;
+        margin-left: 6px;
+        transition: color 0.2s;
+        
+        &:hover {
+          color: #fbbf24;
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
